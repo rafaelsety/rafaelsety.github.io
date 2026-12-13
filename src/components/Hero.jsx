@@ -1,28 +1,50 @@
+import { HERO_LOOP_VIDEO, HERO_STICKERS, SITE } from '../data/portfolio';
 import './Hero.css';
 
-const Hero = () => {
+const prefersReducedMotion = () =>
+  typeof window !== 'undefined' &&
+  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+function Hero() {
+  const autoPlay = !prefersReducedMotion();
+
   return (
-    <section className="hero">
+    <section id="top" className="hero">
       <div className="hero-content">
-        <p className="hero-intro">Software Engineer <span className="sticker-tiny">Site Reliability focus</span></p>
-        <h1 className="hero-name">Muhammad<br/>Rafael Setyadin</h1>
-        <div className="hero-badges">
-          <span className="sticker yellow">GPA 4.00 🌟</span>
-          <span className="sticker pink">Best Graduate 🏆</span>
-          <span className="sticker blue">SRE & DevOps 💻</span>
+        <span className="hero-location">{SITE.location}</span>
+        <h1 className="hero-title">{SITE.name}</h1>
+        <p className="hero-tagline">{SITE.tagline}</p>
+        <div className="hero-actions">
+          <a href="#projects" className="hero-btn-primary">
+            View projects
+          </a>
+          <a href="#contact" className="hero-btn-secondary">
+            Say hello
+          </a>
         </div>
-        <div className="hero-description">
-          Specializing in Linux infrastructure, server hardening, 
-          and automated CI/CD pipelines. I build reliable, 
-          scalable systems with a background in Cloud Computing from Bangkit Academy.
-        </div>
-        <div className="hero-links">
-          <a href="#work" className="btn-oatside">Featured Work</a>
-          <a href="#contact" className="btn-oatside secondary">Let's Connect</a>
+      </div>
+
+      <div className="hero-stickers" aria-hidden="true">
+        {HERO_STICKERS.map((sticker) => (
+          <img
+            key={sticker.id}
+            src={sticker.src}
+            alt=""
+            className={`slap-sticker hero-sticker hero-sticker--${sticker.slot}`}
+          />
+        ))}
+        <div className="hero-loop-badge slap-sticker">
+          <video
+            src={HERO_LOOP_VIDEO}
+            autoPlay={autoPlay}
+            loop
+            muted
+            playsInline
+          />
         </div>
       </div>
     </section>
   );
-};
+}
 
 export default Hero;

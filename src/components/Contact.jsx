@@ -1,26 +1,51 @@
+import { CONTACT, SITE } from '../data/portfolio';
 import './Contact.css';
 
-const Contact = () => {
+function Contact() {
   return (
-    <section id="contact" className="contact-section">
-      <div className="contact-card">
-        <div className="contact-sticker">Let's Connect! ✉️</div>
-        <h2 className="contact-title">Interested in collaborating?</h2>
-        <p className="contact-text">
-          I'm currently looking for full-time opportunities in SRE or DevOps Roles. 
-          Feel free to reach out for collaboration or inquiries!
-        </p>
-        <div className="social-links">
-          <a href="https://linkedin.com/in/rafaelsetyadin" className="social-btn linkedin" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-          <a href="https://github.com/rafaelsety" className="social-btn github" target="_blank" rel="noopener noreferrer">GitHub</a>
+    <footer id="contact" className="section-block contact">
+      <div className="contact-inner">
+        <div className="contact-copy">
+          <span className="section-eyebrow">Contact</span>
+          <p className="contact-note">{CONTACT.note}</p>
+
+          <div className="contact-links">
+            <a href={`mailto:${CONTACT.email}`} className="contact-link">
+              {CONTACT.email}
+            </a>
+            <a
+              href={CONTACT.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-link"
+            >
+              GitHub ↗
+            </a>
+            <a
+              href={CONTACT.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-link"
+            >
+              LinkedIn ↗
+            </a>
+          </div>
         </div>
-        <a href="mailto:rflqwerty06@gmail.com" className="email-link">rflqwerty06@gmail.com</a>
+
+        <img
+          src={CONTACT.avatarSticker}
+          alt="Hand-drawn smiling avatar sticker"
+          loading="lazy"
+          className="slap-sticker contact-avatar"
+        />
       </div>
-      <footer className="compact-footer">
-        <p>© {new Date().getFullYear()} Muhammad Rafael Setyadin. Built with React & Vite.</p>
-      </footer>
-    </section>
+
+      <div className="contact-meta">
+        <span>{SITE.name}</span>
+        <span>{SITE.location}</span>
+      </div>
+    </footer>
   );
-};
+}
 
 export default Contact;

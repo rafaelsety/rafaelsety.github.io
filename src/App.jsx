@@ -1,21 +1,21 @@
 import Navbar from './components/Navbar';
 import Hero from './components/Hero';
-import About from './components/About';
-import Work from './components/Work';
+import Projects from './components/Projects';
+import Background from './components/Background';
+import Doodles from './components/Doodles';
 import Contact from './components/Contact';
 
 function App() {
   return (
-    <div className="container app-ready">
+    <div className="page-shell">
       <Navbar />
-      <main className="app-main">
+      <main>
         <Hero />
-        <div className="section-fade">
-          <About />
-          <Work />
-          <Contact />
-        </div>
+        <Projects />
+        <Background />
+        <Doodles />
       </main>
+      <Contact />
     </div>
   );
 }

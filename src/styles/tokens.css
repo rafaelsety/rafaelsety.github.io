@@ -1,0 +1,53 @@
+:root {
+  /* Palette — Editorial Light Paper + Restrained Lime Accent */
+  --bg-canvas: #F7F7F4;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #EFEFE9;
+  --grid-line: rgba(24, 24, 27, 0.045);
+
+  --ink-primary: #18181B;
+  --ink-secondary: #52525B;
+  --ink-muted: #71717A;
+
+  --accent-lime: #E2F87B;
+  --accent-lime-soft: #F2FBC4;
+
+  --border-subtle: #E4E4E0;
+  --border-strong: #18181B;
+
+  /* Typography */
+  --font-display: 'DM Serif Display', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+
+  /* Spacing Scale */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+  --space-8: 72px;
+
+  /* Radii */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-pill: 999px;
+
+  /* Elevation & Die-Cut Sticker Physics */
+  --shadow-card: 0 1px 2px rgba(24, 24, 27, 0.05);
+  --shadow-card-hover: 0 8px 24px rgba(24, 24, 27, 0.07);
+  --shadow-tile: 0 4px 14px rgba(24, 24, 27, 0.1), 0 1px 2px rgba(24, 24, 27, 0.08);
+  --shadow-tile-hover: 0 10px 22px rgba(24, 24, 27, 0.14);
+  --shadow-sticker: drop-shadow(0 5px 12px rgba(24, 24, 27, 0.14))
+    drop-shadow(0 1px 2px rgba(24, 24, 27, 0.1));
+  --shadow-sticker-hover: drop-shadow(0 10px 18px rgba(24, 24, 27, 0.18))
+    drop-shadow(0 2px 4px rgba(24, 24, 27, 0.12));
+
+  /* Layout */
+  --container-max: 1040px;
+  --transition-fast: 180ms cubic-bezier(0.22, 1, 0.36, 1);
+  --transition-sticker: 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
