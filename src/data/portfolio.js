@@ -10,7 +10,6 @@ export const SITE = {
     { id: 'home', label: 'Home', href: '#top' },
     { id: 'projects', label: 'Projects', href: '#projects' },
     { id: 'background', label: 'Background', href: '#background' },
-    { id: 'tools', label: 'Tools', href: '#tools' },
     { id: 'contact', label: 'Contact', href: '#contact' },
   ],
 };
