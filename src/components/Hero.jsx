@@ -1,13 +1,7 @@
-import { HERO_LOOP_VIDEO, HERO_STICKERS, SITE } from '../data/portfolio';
+import { HERO_STICKERS, SITE } from '../data/portfolio';
 import './Hero.css';
 
-const prefersReducedMotion = () =>
-  typeof window !== 'undefined' &&
-  window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
 function Hero() {
-  const autoPlay = !prefersReducedMotion();
-
   return (
     <section id="top" className="hero">
       <div className="hero-content">
@@ -33,15 +27,6 @@ function Hero() {
             className={`slap-sticker hero-sticker hero-sticker--${sticker.slot}`}
           />
         ))}
-        <div className="hero-loop-badge slap-sticker">
-          <video
-            src={HERO_LOOP_VIDEO}
-            autoPlay={autoPlay}
-            loop
-            muted
-            playsInline
-          />
-        </div>
       </div>
     </section>
   );

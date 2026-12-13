@@ -98,9 +98,15 @@ h3 {
   filter: var(--shadow-sticker-hover);
 }
 
+@media (max-width: 1180px) {
+  .page-shell {
+    padding-bottom: var(--space-8);
+  }
+}
+
 @media (max-width: 768px) {
   .page-shell {
-    padding: 0 var(--space-4);
+    padding: 0 var(--space-4) var(--space-8);
   }
 
   .section-block {

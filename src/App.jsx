@@ -2,8 +2,8 @@ import Navbar from './components/Navbar';
 import Hero from './components/Hero';
 import Projects from './components/Projects';
 import Background from './components/Background';
-import Doodles from './components/Doodles';
 import Contact from './components/Contact';
+import BackToTop from './components/BackToTop';
 
 function App() {
   return (
@@ -13,9 +13,9 @@ function App() {
         <Hero />
         <Projects />
         <Background />
-        <Doodles />
       </main>
       <Contact />
+      <BackToTop />
     </div>
   );
 }

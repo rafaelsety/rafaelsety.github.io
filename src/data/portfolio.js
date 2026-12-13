@@ -4,12 +4,13 @@ export const SITE = {
   name: 'Rafael Setyadin',
   location: 'Bogor, Indonesia',
   tagline:
-    'I work on servers, containers, and backend systems — and draw characters on the side.',
+    'I am an Information Systems graduate focused on Site Reliability Engineering, DevOps, and backend development. Most of my day-to-day work revolves around keeping Linux servers steady, containerizing legacy applications with Docker, setting up reverse proxies and automated deployments, and building practical APIs with Node.js and PHP.',
   nav: [
-    { label: 'Projects', href: '#projects' },
-    { label: 'Background', href: '#background' },
-    { label: 'Doodles', href: '#doodles' },
-    { label: 'Contact', href: '#contact' },
+    { id: 'home', label: 'Home', href: '#top' },
+    { id: 'projects', label: 'Projects', href: '#projects' },
+    { id: 'background', label: 'Background', href: '#background' },
+    { id: 'tools', label: 'Tools', href: '#tools' },
+    { id: 'contact', label: 'Contact', href: '#contact' },
   ],
 };
 
@@ -17,21 +18,29 @@ export const HERO_STICKERS = [
   {
     id: 'top',
     src: asset('assets/stickers/cluster-top.webp'),
+    slot: 'top-left',
+  },
+  {
+    id: 'right',
+    src: asset('assets/stickers/cluster-right.webp'),
     slot: 'top-right',
   },
   {
     id: 'left',
     src: asset('assets/stickers/cluster-left.webp'),
-    slot: 'bottom-left',
+    slot: 'mid-left',
   },
   {
-    id: 'right',
-    src: asset('assets/stickers/cluster-right.webp'),
+    id: 'ref-5',
+    src: asset('assets/stickers/sticker-ref-5.webp'),
+    slot: 'bottom-center',
+  },
+  {
+    id: 'ref-6',
+    src: asset('assets/stickers/sticker-ref-6.webp'),
     slot: 'bottom-right',
   },
 ];
-
-export const HERO_LOOP_VIDEO = asset('assets/doodles/loop-accent.mp4');
 
 export const PROJECTS = [
   {
@@ -39,7 +48,7 @@ export const PROJECTS = [
     title: 'Legacy Server Modernization',
     kind: 'Infrastructure',
     summary:
-      'Moved legacy PHP workloads from CentOS 7 into containerized Ubuntu 24.04 services with Traefik and FrankenPHP.',
+      'Migrated legacy PHP workloads from CentOS 7 into containerized Ubuntu 24.04 services with Docker, Traefik, and FrankenPHP, alongside isolated MySQL sync containers for cut-over.',
     stack: ['Docker', 'Traefik', 'FrankenPHP', 'Ubuntu'],
   },
   {
@@ -47,7 +56,7 @@ export const PROJECTS = [
     title: 'HA PostgreSQL Cluster',
     kind: 'Infrastructure',
     summary:
-      'Set up replicated PostgreSQL with automated failover and query log monitoring for a public monitoring platform.',
+      'Set up a replicated PostgreSQL cluster using Patroni, etcd, pgpool-II, and HAProxy for automated failover, with ongoing query log checks to reduce queue bottlenecks.',
     stack: ['PostgreSQL', 'Patroni', 'HAProxy', 'etcd'],
   },
   {
@@ -55,24 +64,51 @@ export const PROJECTS = [
     title: 'Multi-Server Production Stack',
     kind: 'Infrastructure',
     summary:
-      'Configured a 6-server deployment with load balancing, object storage, Grafana dashboards, and SSL hardening.',
+      'Configured a 6-server production environment combining HAProxy load balancing, Nginx, S3-compatible object storage, Grafana monitoring, and post-pentest SSL hardening.',
     stack: ['HAProxy', 'Nginx', 'Grafana', 'Docker'],
   },
   {
-    id: 'smart-parking',
-    title: 'QR Smart Parking Prototype',
-    kind: 'Backend',
+    id: 'vps-automation',
+    title: 'VPS Deployment & Backup Automation',
+    kind: 'Infrastructure',
     summary:
-      'Built a QR-based parking prototype pairing a Cloud Run OCR plate detector with Midtrans payment callbacks.',
+      'Dockerized full-stack Next.js and Express.js apps behind Nginx on hardened Ubuntu VPS instances, set up CI/CD release pipelines, and automated daily database backups via Bash and cron.',
+    stack: ['Docker', 'Nginx', 'Bash', 'CI/CD'],
+  },
+  {
+    id: 'smart-parking',
+    title: 'QR Smart Parking Automation',
+    kind: 'GitHub · Backend',
+    summary:
+      'Built a QR-based parking automation prototype linking a Node.js and MySQL backend with Midtrans payments, and deployed a license-plate OCR service on Google Cloud Run.',
     stack: ['Node.js', 'GCP Cloud Run', 'MySQL', 'Midtrans'],
+    repoUrl: 'https://github.com/Automation',
+  },
+  {
+    id: 'stuntshield',
+    title: 'StuntShield',
+    kind: 'GitHub · CI/CD',
+    summary:
+      'Bangkit capstone team project for stunting prediction and food recommendations. I handled the Cloud Build CI/CD pipeline, secret configuration, deployment ports, and search/model API wiring.',
+    stack: ['Python', 'GCP Cloud Build', 'CI/CD', 'REST API'],
+    repoUrl: 'https://github.com/StuntShield/stuntshield-cicd',
+  },
+  {
+    id: 'kasir-mamat',
+    title: 'Kasir Mamat Coffee Shop',
+    kind: 'GitHub · Backend',
+    summary:
+      'Team point-of-sale web application for a coffee shop. I focused on the JavaScript backend — building transaction and order APIs, real-time WebSocket updates, and product/user services.',
+    stack: ['JavaScript', 'Node.js', 'WebSocket', 'REST API'],
+    repoUrl: 'https://github.com/Kasir-Mamat-Coffe-Shop/Backend-MamatCoffee',
   },
   {
     id: 'mlgc-submission',
     title: 'MLGC Prediction API',
     kind: 'GitHub',
     summary:
-      'Cloud-deployed machine learning prediction service built as a Google Cloud coursework project.',
-    stack: ['JavaScript', 'GCP', 'REST API'],
+      'Dockerized JavaScript API built for Google Cloud coursework that accepts image uploads, runs pre-trained model inference, and stores prediction results behind REST endpoints.',
+    stack: ['JavaScript', 'Docker', 'GCP'],
     repoUrl: 'https://github.com/rafaelsety/mlgc-submission',
   },
   {
@@ -80,20 +116,23 @@ export const PROJECTS = [
     title: 'Bookshelf API',
     kind: 'GitHub',
     summary:
-      'Clean Node.js REST API for book records with request validation and filterable query endpoints.',
+      'Straightforward Node.js REST API for managing book records with full CRUD endpoints, request validation, and query filters for reading status and titles.',
     stack: ['Node.js', 'JavaScript', 'REST API'],
     repoUrl: 'https://github.com/rafaelsety/bookself-api',
   },
   {
-    id: 'loket-tiket',
-    title: 'Loket Tiket',
+    id: 'petshop-pawpaw',
+    title: 'Petshop Pawpaw',
     kind: 'GitHub',
     summary:
-      'Lightweight Python ticket ordering flow written for simple counter operations.',
-    stack: ['Python'],
-    repoUrl: 'https://github.com/rafaelsety/loket-tiket',
+      'PHP web application built with CodeIgniter for managing pet shop products, customer accounts, and storefront orders backed by a relational SQL database.',
+    stack: ['PHP', 'CodeIgniter', 'MySQL'],
+    repoUrl: 'https://github.com/rafaelsety/petshop-pawpaw',
   },
 ];
+
+export const BACKGROUND_SUMMARY =
+  'I started out building backend APIs and cloud projects before leaning deeper into Linux administration, containerization, and production reliability. Across internships and freelance roles, I have enjoyed working close to the infrastructure layer, debugging servers, simplifying deployments, and helping teams ship with fewer surprises.';
 
 export const ROLES = [
   {
@@ -107,6 +146,11 @@ export const ROLES = [
     period: 'Apr 2025 – Dec 2025',
   },
   {
+    org: 'Klinik Pendidikan MIPA (KPM)',
+    role: 'Administration & IT Staff',
+    period: 'Aug 2025 – Nov 2025',
+  },
+  {
     org: 'Braincore.id',
     role: 'Back-end Developer Intern',
     period: 'Aug 2024 – Dec 2024',
@@ -118,69 +162,63 @@ export const ROLES = [
   },
 ];
 
-export const TOOLS = [
-  'Docker',
-  'Linux',
-  'Google Cloud',
-  'Nginx / Traefik',
-  'HAProxy',
-  'PostgreSQL',
-  'Node.js',
-  'PHP / Laravel',
-  'Bash',
-  'GitHub Actions',
-];
-
-export const DOODLES = [
+export const TOOL_GROUPS = [
   {
-    id: 'loop-orange',
-    type: 'video',
-    src: asset('assets/doodles/loop-orange.mp4'),
-    alt: 'Short hand-drawn character animation loop',
-    tilt: -2,
+    id: 'infra',
+    category: 'Infrastructure & Proxies',
+    items: [
+      { id: 'docker', name: 'Docker' },
+      { id: 'linux', name: 'Linux / Ubuntu' },
+      { id: 'nginx', name: 'Nginx' },
+      { id: 'traefik', name: 'Traefik' },
+      { id: 'haproxy', name: 'HAProxy' },
+      { id: 'pm2', name: 'PM2' },
+      { id: 'bash', name: 'Bash' },
+    ],
   },
   {
-    id: 'oc-1',
-    type: 'image',
-    src: asset('assets/doodles/doodle-oc-1.webp'),
-    alt: 'Hand-drawn original character sketch',
-    tilt: 1.5,
+    id: 'cloud',
+    category: 'Cloud & Delivery',
+    items: [
+      { id: 'gcp', name: 'Google Cloud' },
+      { id: 'github-actions', name: 'GitHub Actions' },
+      { id: 'gitlab', name: 'GitLab CI' },
+      { id: 'grafana', name: 'Grafana' },
+      { id: 'git', name: 'Git' },
+    ],
   },
   {
-    id: 'duo-right',
-    type: 'sticker',
-    src: asset('assets/stickers/cluster-duo-right.webp'),
-    alt: 'Die-cut character sticker duo',
-    tilt: -1.2,
+    id: 'backend',
+    category: 'Backend & Frameworks',
+    items: [
+      { id: 'nodejs', name: 'Node.js' },
+      { id: 'bun', name: 'Bun / Elysia.js' },
+      { id: 'express', name: 'Express.js' },
+      { id: 'nextjs', name: 'Next.js' },
+      { id: 'php', name: 'PHP' },
+      { id: 'laravel', name: 'Laravel / Octane' },
+      { id: 'codeigniter', name: 'CodeIgniter' },
+      { id: 'python', name: 'Python / Flask' },
+    ],
   },
   {
-    id: 'loop-accent',
-    type: 'video',
-    src: asset('assets/doodles/loop-accent.mp4'),
-    alt: 'Short FlipaClip hand-drawn animation loop',
-    tilt: 2,
-  },
-  {
-    id: 'oc-2',
-    type: 'image',
-    src: asset('assets/doodles/doodle-oc-2.webp'),
-    alt: 'Monochrome hand-drawn character portrait',
-    tilt: -1.5,
-  },
-  {
-    id: 'sr-1',
-    type: 'image',
-    src: asset('assets/doodles/doodle-sr-1.webp'),
-    alt: 'Digital character painting study',
-    tilt: 1.2,
+    id: 'data',
+    category: 'Data & Realtime',
+    items: [
+      { id: 'postgresql', name: 'PostgreSQL' },
+      { id: 'mysql', name: 'MySQL' },
+      { id: 'patroni', name: 'Patroni & etcd' },
+      { id: 'websocket', name: 'WebSocket' },
+    ],
   },
 ];
 
 export const CONTACT = {
-  note: 'Always happy to talk about infrastructure, backend work, or sketching.',
+  note: 'Always happy to talk about infrastructure, backend systems, or new engineering work.',
+  subnote:
+    'If you are looking for someone who cares about clean deployments, steady servers, and practical backend code, feel free to reach out by email or connect on GitHub and LinkedIn.',
   email: 'rflqwerty06@gmail.com',
   github: 'https://github.com/rafaelsety',
   linkedin: 'https://www.linkedin.com/in/rafaelsetyadin',
-  avatarSticker: asset('assets/stickers/avatar-smile.webp'),
+  avatarSticker: asset('assets/stickers/avatar-oc-3.webp'),
 };
-

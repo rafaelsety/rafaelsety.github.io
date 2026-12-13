@@ -1,11 +1,11 @@
 .hero {
   position: relative;
   display: grid;
-  grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr);
+  grid-template-columns: minmax(0, 1.02fr) minmax(0, 0.98fr);
   align-items: center;
   gap: var(--space-6);
   padding: var(--space-7) 0 var(--space-8);
-  min-height: 460px;
+  min-height: 490px;
 }
 
 .hero-content {
@@ -38,7 +38,7 @@
 
 .hero-tagline {
   max-width: 46ch;
-  font-size: 1.1rem;
+  font-size: 1.05rem;
   line-height: 1.65;
   color: var(--ink-secondary);
 }
@@ -82,10 +82,10 @@
   transform: translateY(-2px);
 }
 
-/* Curated slap-sticker board on the right */
+/* Curated 5-sticker slap collage on the right */
 .hero-stickers {
   position: relative;
-  min-height: 390px;
+  min-height: 440px;
 }
 
 .hero-sticker {
@@ -94,64 +94,69 @@
   pointer-events: auto;
 }
 
-.hero-sticker--top-right {
+.hero-sticker--top-left {
   top: 0;
-  left: 6%;
-  width: 240px;
+  left: 4%;
+  width: 210px;
   transform: rotate(-3deg);
   z-index: 2;
 }
 
-.hero-sticker--top-right:hover {
+.hero-sticker--top-left:hover {
   transform: translateY(-5px) rotate(-1deg);
+  z-index: 6;
 }
 
-.hero-sticker--bottom-left {
-  bottom: 8px;
-  left: 0;
+.hero-sticker--top-right {
+  top: 10px;
+  right: 2%;
   width: 195px;
+  transform: rotate(3deg);
+  z-index: 2;
+}
+
+.hero-sticker--top-right:hover {
+  transform: translateY(-5px) rotate(1deg);
+  z-index: 6;
+}
+
+.hero-sticker--mid-left {
+  top: 135px;
+  left: 0;
+  width: 165px;
   transform: rotate(2.5deg);
   z-index: 3;
 }
 
-.hero-sticker--bottom-left:hover {
+.hero-sticker--mid-left:hover {
   transform: translateY(-5px) rotate(0.5deg);
+  z-index: 6;
 }
 
-.hero-sticker--bottom-right {
-  top: 76px;
-  right: 0;
-  width: 225px;
-  transform: rotate(3.5deg);
-  z-index: 2;
-}
-
-.hero-sticker--bottom-right:hover {
-  transform: translateY(-5px) rotate(1.5deg);
-}
-
-.hero-loop-badge {
-  position: absolute;
-  bottom: 18px;
-  right: 36px;
-  width: 86px;
-  height: 86px;
-  border-radius: var(--radius-md);
-  border: 4px solid var(--bg-surface);
-  overflow: hidden;
-  background-color: var(--bg-surface);
-  transform: rotate(-5deg);
+.hero-sticker--bottom-center {
+  bottom: 0;
+  left: 24%;
+  width: 205px;
+  transform: rotate(-2deg);
   z-index: 4;
 }
 
-.hero-loop-badge:hover {
-  transform: translateY(-4px) rotate(-2deg);
+.hero-sticker--bottom-center:hover {
+  transform: translateY(-5px) rotate(0deg);
+  z-index: 6;
 }
 
-.hero-loop-badge video {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+.hero-sticker--bottom-right {
+  bottom: 6px;
+  right: 0;
+  width: 165px;
+  transform: rotate(3.5deg);
+  z-index: 3;
+}
+
+.hero-sticker--bottom-right:hover {
+  transform: translateY(-5px) rotate(1deg);
+  z-index: 6;
 }
 
 @media (max-width: 900px) {
@@ -163,39 +168,39 @@
   }
 
   .hero-stickers {
-    min-height: 310px;
+    min-height: 360px;
     max-width: 440px;
     width: 100%;
     margin: 0 auto;
   }
 
-  .hero-sticker--top-right {
-    width: 190px;
-    left: 4%;
+  .hero-sticker--top-left {
+    width: 170px;
   }
 
-  .hero-sticker--bottom-left {
-    width: 155px;
+  .hero-sticker--top-right {
+    width: 160px;
+  }
+
+  .hero-sticker--mid-left {
+    top: 112px;
+    width: 135px;
+  }
+
+  .hero-sticker--bottom-center {
+    left: 22%;
+    width: 170px;
   }
 
   .hero-sticker--bottom-right {
-    width: 180px;
-    top: 56px;
-  }
-
-  .hero-loop-badge {
-    width: 72px;
-    height: 72px;
-    right: 18px;
-    bottom: 10px;
+    width: 138px;
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-btn-primary:hover,
   .hero-btn-secondary:hover,
-  .hero-sticker:hover,
-  .hero-loop-badge:hover {
+  .hero-sticker:hover {
     transform: none;
   }
 }

@@ -1,3 +1,5 @@
+import { FiLinkedin, FiMail } from 'react-icons/fi';
+import { SiGithub } from 'react-icons/si';
 import { CONTACT, SITE } from '../data/portfolio';
 import './Contact.css';
 
@@ -8,10 +10,15 @@ function Contact() {
         <div className="contact-copy">
           <span className="section-eyebrow">Contact</span>
           <p className="contact-note">{CONTACT.note}</p>
+          <p className="contact-subnote">{CONTACT.subnote}</p>
 
           <div className="contact-links">
-            <a href={`mailto:${CONTACT.email}`} className="contact-link">
-              {CONTACT.email}
+            <a
+              href={`mailto:${CONTACT.email}`}
+              className="contact-link contact-link--primary"
+            >
+              <FiMail className="contact-link-icon" aria-hidden="true" />
+              <span>{CONTACT.email}</span>
             </a>
             <a
               href={CONTACT.github}
@@ -19,7 +26,9 @@ function Contact() {
               rel="noopener noreferrer"
               className="contact-link"
             >
-              GitHub ↗
+              <SiGithub className="contact-link-icon" aria-hidden="true" />
+              <span>GitHub</span>
+              <span className="contact-link-arrow" aria-hidden="true">↗</span>
             </a>
             <a
               href={CONTACT.linkedin}
@@ -27,14 +36,16 @@ function Contact() {
               rel="noopener noreferrer"
               className="contact-link"
             >
-              LinkedIn ↗
+              <FiLinkedin className="contact-link-icon" aria-hidden="true" />
+              <span>LinkedIn</span>
+              <span className="contact-link-arrow" aria-hidden="true">↗</span>
             </a>
           </div>
         </div>
 
         <img
           src={CONTACT.avatarSticker}
-          alt="Hand-drawn smiling avatar sticker"
+          alt="Rafael Setyadin avatar"
           loading="lazy"
           className="slap-sticker contact-avatar"
         />

@@ -1,3 +1,4 @@
+import { SiGithub } from 'react-icons/si';
 import { CONTACT, PROJECTS } from '../data/portfolio';
 import './Projects.css';
 
@@ -15,7 +16,9 @@ function Projects() {
           rel="noopener noreferrer"
           className="projects-github-link"
         >
-          More on GitHub ↗
+          <SiGithub className="btn-icon" aria-hidden="true" />
+          <span>More on GitHub</span>
+          <span className="btn-arrow" aria-hidden="true">↗</span>
         </a>
       </div>
 
@@ -27,7 +30,7 @@ function Projects() {
               <div className="project-card-top">
                 <span
                   className={`project-kind ${
-                    project.kind === 'GitHub' ? 'project-kind--oss' : ''
+                    project.kind.startsWith('GitHub') ? 'project-kind--oss' : ''
                   }`}
                 >
                   {project.kind}
@@ -40,7 +43,9 @@ function Projects() {
                     className="project-repo-link"
                     aria-label={`View ${project.title} on GitHub`}
                   >
-                    Repo ↗
+                    <SiGithub className="btn-icon-sm" aria-hidden="true" />
+                    <span>View repo</span>
+                    <span className="btn-arrow" aria-hidden="true">↗</span>
                   </a>
                 )}
               </div>
