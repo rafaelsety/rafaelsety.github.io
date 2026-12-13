@@ -2,6 +2,7 @@ const asset = (path) => `${import.meta.env.BASE_URL}${path}`;
 
 export const SITE = {
   name: 'Rafael Setyadin',
+  fullName: 'Muhammad Rafael Setyadin',
   location: 'Bogor, Indonesia',
   tagline:
     'I am an Information Systems graduate focused on Site Reliability Engineering, DevOps, and backend development. Most of my day-to-day work revolves around keeping Linux servers steady, containerizing legacy applications with Docker, setting up reverse proxies and automated deployments, and building practical APIs with Node.js and PHP.',
@@ -41,6 +42,11 @@ export const HERO_STICKERS = [
     slot: 'bottom-right',
   },
 ];
+
+export const HERO_PROFILE_PHOTO = {
+  src: asset('assets/stickers/profile-polaroid.webp'),
+  alt: 'Rafael Setyadin',
+};
 
 export const PROJECTS = [
   {
@@ -211,9 +217,10 @@ export const TOOL_GROUPS = [
 ];
 
 export const CONTACT = {
-  note: 'Always happy to talk about infrastructure or backend work.',
+  note: 'Feel free to reach out for engineering work or collaborations.',
   email: 'rflqwerty06@gmail.com',
   github: 'https://github.com/rafaelsety',
   linkedin: 'https://www.linkedin.com/in/rafaelsetyadin',
+  instagram: 'https://www.instagram.com/__afel/',
   avatarSticker: asset('assets/stickers/avatar-oc-3.webp'),
 };

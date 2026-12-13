@@ -86,77 +86,115 @@
 .hero-stickers {
   position: relative;
   min-height: 440px;
+  --spread: 0;
+  --spread-scale: 1;
 }
 
 .hero-sticker {
   position: absolute;
   height: auto;
   pointer-events: auto;
+  --dx: 0px;
+  --dy: 0px;
+  --rot: 0deg;
+  --drot: 0deg;
+  --hover-y: 0px;
+  transform: translate3d(
+      calc(var(--dx) * var(--spread) * var(--spread-scale)),
+      calc(var(--dy) * var(--spread) * var(--spread-scale) + var(--hover-y)),
+      0
+    )
+    rotate(calc(var(--rot) + var(--drot) * var(--spread)));
+  transition: filter var(--transition-sticker);
+  will-change: transform;
+}
+
+.hero-sticker:hover {
+  --hover-y: -5px;
+  z-index: 6;
 }
 
 .hero-sticker--top-left {
   top: 0;
   left: 4%;
   width: 210px;
-  transform: rotate(-3deg);
+  --dx: -48px;
+  --dy: -38px;
+  --rot: -3deg;
+  --drot: -4.5deg;
   z-index: 2;
-}
-
-.hero-sticker--top-left:hover {
-  transform: translateY(-5px) rotate(-1deg);
-  z-index: 6;
 }
 
 .hero-sticker--top-right {
   top: 10px;
   right: 2%;
   width: 195px;
-  transform: rotate(3deg);
+  --dx: 48px;
+  --dy: -34px;
+  --rot: 3deg;
+  --drot: 4.5deg;
   z-index: 2;
-}
-
-.hero-sticker--top-right:hover {
-  transform: translateY(-5px) rotate(1deg);
-  z-index: 6;
 }
 
 .hero-sticker--mid-left {
   top: 135px;
   left: 0;
   width: 165px;
-  transform: rotate(2.5deg);
+  --dx: -54px;
+  --dy: 18px;
+  --rot: 2.5deg;
+  --drot: 3.5deg;
   z-index: 3;
-}
-
-.hero-sticker--mid-left:hover {
-  transform: translateY(-5px) rotate(0.5deg);
-  z-index: 6;
 }
 
 .hero-sticker--bottom-center {
   bottom: 0;
   left: 24%;
   width: 205px;
-  transform: rotate(-2deg);
+  --dx: -8px;
+  --dy: 46px;
+  --rot: -2deg;
+  --drot: -3deg;
   z-index: 4;
-}
-
-.hero-sticker--bottom-center:hover {
-  transform: translateY(-5px) rotate(0deg);
-  z-index: 6;
 }
 
 .hero-sticker--bottom-right {
   bottom: 6px;
   right: 0;
   width: 165px;
-  transform: rotate(3.5deg);
+  --dx: 50px;
+  --dy: 38px;
+  --rot: 3.5deg;
+  --drot: 4.5deg;
   z-index: 3;
 }
 
-.hero-sticker--bottom-right:hover {
-  transform: translateY(-5px) rotate(1deg);
-  z-index: 6;
+.hero-polaroid {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 184px;
+  padding: 8px 8px 26px;
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-subtle);
+  border-radius: 5px;
+  box-shadow: var(--shadow-tile-hover);
+  transform: translate(-50%, -52%) rotate(-2.5deg);
+  z-index: 5;
+  transition: transform var(--transition-sticker), box-shadow var(--transition-sticker);
+}
+
+.hero-polaroid:hover {
+  transform: translate(-50%, -56%) rotate(0deg);
+  box-shadow: var(--shadow-tile-hover);
+  z-index: 7;
+}
+
+.hero-polaroid img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 2px;
 }
 
 @media (max-width: 900px) {
@@ -168,10 +206,12 @@
   }
 
   .hero-stickers {
+    order: -1;
     min-height: 360px;
     max-width: 440px;
     width: 100%;
     margin: 0 auto;
+    --spread-scale: 0.55;
   }
 
   .hero-sticker--top-left {
@@ -195,12 +235,24 @@
   .hero-sticker--bottom-right {
     width: 138px;
   }
+
+  .hero-polaroid {
+    width: 152px;
+    padding: 6px 6px 20px;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .hero-btn-primary:hover,
   .hero-btn-secondary:hover,
-  .hero-sticker:hover {
+  .hero-sticker:hover,
+  .hero-polaroid:hover {
     transform: none;
+  }
+
+  .hero-polaroid,
+  .hero-polaroid:hover {
+    transform: translate(-50%, -52%);
+    transition: none;
   }
 }

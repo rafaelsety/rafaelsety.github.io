@@ -1,4 +1,4 @@
-import { FiLinkedin, FiMail } from 'react-icons/fi';
+import { FiInstagram, FiLinkedin, FiMail } from 'react-icons/fi';
 import { SiGithub } from 'react-icons/si';
 import { CONTACT, SITE } from '../data/portfolio';
 import './Contact.css';
@@ -39,6 +39,16 @@ function Contact() {
               <span>LinkedIn</span>
               <span className="contact-link-arrow" aria-hidden="true">↗</span>
             </a>
+            <a
+              href={CONTACT.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="contact-link"
+            >
+              <FiInstagram className="contact-link-icon" aria-hidden="true" />
+              <span>Instagram</span>
+              <span className="contact-link-arrow" aria-hidden="true">↗</span>
+            </a>
           </div>
         </div>
 
@@ -51,7 +61,7 @@ function Contact() {
       </div>
 
       <div className="contact-meta">
-        <span>{SITE.name}</span>
+        <span>{SITE.fullName}</span>
         <span>{SITE.location}</span>
       </div>
     </footer>
