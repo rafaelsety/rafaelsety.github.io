@@ -22,11 +22,11 @@
   padding: var(--space-1) var(--space-3);
   border-radius: var(--radius-pill);
   background-color: var(--accent-lime);
-  border: 1.5px solid var(--border-strong);
+  border: 1.5px solid var(--ink-on-accent);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   font-weight: 500;
-  color: var(--ink-primary);
+  color: var(--ink-on-accent);
   transform: rotate(-1.5deg);
 }
 
@@ -175,8 +175,8 @@
   left: 50%;
   width: 184px;
   padding: 8px 8px 26px;
-  background-color: var(--bg-surface);
-  border: 1px solid var(--border-subtle);
+  background-color: var(--polaroid-bg);
+  border: 1px solid var(--polaroid-border);
   border-radius: 5px;
   box-shadow: var(--shadow-tile-hover);
   transform: translate(-50%, -52%) rotate(-2.5deg);

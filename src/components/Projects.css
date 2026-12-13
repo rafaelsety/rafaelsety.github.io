@@ -11,11 +11,14 @@
   font-weight: 500;
   color: var(--ink-primary);
   box-shadow: var(--shadow-card);
-  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .projects-github-link:hover {
   background-color: var(--accent-lime);
+  color: var(--ink-on-accent);
+  border-color: var(--ink-on-accent);
   transform: translateY(-2px);
 }
 
@@ -99,11 +102,14 @@
   white-space: nowrap;
   flex-shrink: 0;
   box-shadow: var(--shadow-card);
-  transition: background-color var(--transition-fast), transform var(--transition-fast);
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .project-repo-link:hover {
   background-color: var(--accent-lime);
+  color: var(--ink-on-accent);
+  border-color: var(--ink-on-accent);
   transform: translateY(-1px);
 }
 

@@ -24,6 +24,7 @@ body {
   background-size: 28px 28px;
   line-height: 1.6;
   overflow-x: hidden;
+  transition: background-color var(--transition-theme), color var(--transition-theme);
 }
 
 img,
@@ -39,7 +40,7 @@ a {
 
 a:focus-visible,
 button:focus-visible {
-  outline: 2px solid var(--border-strong);
+  outline: 2px solid var(--ink-primary);
   outline-offset: 3px;
   border-radius: 4px;
 }
@@ -120,9 +121,24 @@ h3 {
   }
 }
 
+/* View Transitions API circular reveal for theme toggle */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+::view-transition-new(root) {
+  z-index: 9999;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  body {
+    transition: none;
   }
 
   .slap-sticker,

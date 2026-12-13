@@ -44,22 +44,26 @@
   color: var(--ink-primary);
   box-shadow: var(--shadow-card);
   transition: background-color var(--transition-fast), color var(--transition-fast),
-    transform var(--transition-fast);
+    border-color var(--transition-fast), transform var(--transition-fast);
 }
 
 .contact-link:hover {
   background-color: var(--accent-lime);
+  color: var(--ink-on-accent);
+  border-color: var(--ink-on-accent);
   transform: translateY(-2px);
 }
 
 .contact-link--primary {
   background-color: var(--ink-primary);
   color: var(--bg-surface);
+  border-color: var(--ink-primary);
 }
 
 .contact-link--primary:hover {
-  background-color: var(--ink-primary);
-  color: var(--accent-lime);
+  background-color: var(--accent-lime);
+  color: var(--ink-on-accent);
+  border-color: var(--ink-on-accent);
 }
 
 .contact-link-icon {

@@ -31,7 +31,68 @@
 .dock-item:hover,
 .dock-item:focus-visible {
   background-color: var(--accent-lime);
-  color: var(--ink-primary);
+  color: var(--ink-on-accent);
+}
+
+.dock-divider {
+  width: 22px;
+  height: 1px;
+  background-color: var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.dock-theme-btn {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+  font: inherit;
+}
+
+.dock-theme-btn:active {
+  transform: scale(0.88);
+}
+
+.theme-icon-stage {
+  position: relative;
+}
+
+.theme-icon {
+  position: absolute;
+  inset: 0;
+  transition: transform 420ms cubic-bezier(0.34, 1.56, 0.64, 1), opacity 220ms ease;
+}
+
+/* Light mode shows Moon (click to enter Dark mode); Dark mode shows Sun (click to enter Light mode) */
+.dock-theme-btn.is-light .theme-icon--moon {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.dock-theme-btn.is-light .theme-icon--sun {
+  opacity: 0;
+  transform: rotate(-90deg) scale(0.35);
+}
+
+.dock-theme-btn.is-dark .theme-icon--sun {
+  opacity: 1;
+  transform: rotate(0deg) scale(1);
+}
+
+.dock-theme-btn.is-dark .theme-icon--moon {
+  opacity: 0;
+  transform: rotate(90deg) scale(0.35);
+}
+
+.dock-theme-btn:hover .theme-icon--sun {
+  transform: rotate(22deg) scale(1.06);
+}
+
+.dock-theme-btn.is-light:hover .theme-icon--sun {
+  transform: rotate(-90deg) scale(0.35);
+}
+
+.dock-theme-btn.is-light:hover .theme-icon--moon {
+  transform: rotate(-14deg) scale(1.06);
 }
 
 .dock-icon {
@@ -81,6 +142,11 @@
     gap: var(--space-2);
   }
 
+  .dock-divider {
+    width: 1px;
+    height: 22px;
+  }
+
   .dock-label {
     left: 50%;
     top: auto;
@@ -96,7 +162,12 @@
 
 @media (prefers-reduced-motion: reduce) {
   .dock-item,
-  .dock-label {
+  .dock-label,
+  .theme-icon {
     transition: none;
+  }
+
+  .dock-theme-btn:active {
+    transform: none;
   }
 }
