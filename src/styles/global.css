@@ -10,6 +10,8 @@
 
 html {
   scroll-behavior: smooth;
+  overflow-x: clip;
+  max-width: 100%;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -23,8 +25,13 @@ body {
     linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
   background-size: 28px 28px;
   line-height: 1.6;
-  overflow-x: hidden;
-  transition: background-color var(--transition-theme), color var(--transition-theme);
+  overflow-x: clip;
+  max-width: 100%;
+}
+
+/* Smooth fallback color transition ONLY when not using View Transitions */
+html.is-theme-switching body {
+  transition: background-color 220ms ease, color 220ms ease;
 }
 
 img,
@@ -64,6 +71,7 @@ h3 {
 .section-block {
   padding: var(--space-8) 0;
   border-top: 1px solid var(--border-subtle);
+  contain: layout style;
 }
 
 .section-header {
@@ -101,13 +109,13 @@ h3 {
 
 @media (max-width: 1180px) {
   .page-shell {
-    padding-bottom: var(--space-8);
+    padding-bottom: calc(env(safe-area-inset-bottom, 0px) + 104px);
   }
 }
 
 @media (max-width: 768px) {
   .page-shell {
-    padding: 0 var(--space-4) var(--space-8);
+    padding: 0 var(--space-4) calc(env(safe-area-inset-bottom, 0px) + 104px);
   }
 
   .section-block {

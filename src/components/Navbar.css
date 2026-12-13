@@ -130,16 +130,56 @@
   transform: translateY(-50%) translateX(0);
 }
 
+/* Lightweight GPU-only radial bloom for mobile/low-end theme switches */
+.theme-gpu-ripple {
+  position: fixed;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 60;
+  will-change: transform, opacity;
+  animation: theme-ripple-bloom 340ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.theme-gpu-ripple--dark {
+  background-color: var(--accent-lime);
+}
+
+.theme-gpu-ripple--light {
+  background-color: var(--accent-lime);
+}
+
+@keyframes theme-ripple-bloom {
+  0% {
+    transform: scale(0.8);
+    opacity: 0.42;
+  }
+  100% {
+    transform: scale(26);
+    opacity: 0;
+  }
+}
+
 /* Move to bottom dock on smaller viewports & mobile */
 @media (max-width: 1180px) {
   .dock-nav {
     top: auto;
-    bottom: var(--space-4);
+    bottom: calc(env(safe-area-inset-bottom, 0px) + 20px);
     left: 50%;
-    transform: translateX(-50%);
+    transform: translate3d(-50%, calc(var(--dock-vv-offset, 0px) * -1), 0);
     flex-direction: row;
     padding: var(--space-2) var(--space-3);
     gap: var(--space-2);
+    transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: transform;
+  }
+
+  /* Extra lift when scrolling up so bottom browser bar never clips the dock */
+  .dock-nav--lifted {
+    transform: translate3d(-50%, calc((var(--dock-vv-offset, 0px) + 18px) * -1), 0);
   }
 
   .dock-divider {
@@ -161,10 +201,15 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .dock-nav,
   .dock-item,
   .dock-label,
   .theme-icon {
     transition: none;
+  }
+
+  .theme-gpu-ripple {
+    display: none;
   }
 
   .dock-theme-btn:active {

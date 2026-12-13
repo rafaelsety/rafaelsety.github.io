@@ -92,3 +92,16 @@
     drop-shadow(0 2px 5px rgba(0, 0, 0, 0.36));
 }
 
+/* Lighter single-pass GPU shadow on mobile/touch viewports for smooth 60fps scroll */
+@media (max-width: 900px) {
+  :root {
+    --shadow-sticker: drop-shadow(0 3px 6px rgba(24, 24, 27, 0.14));
+    --shadow-sticker-hover: drop-shadow(0 5px 10px rgba(24, 24, 27, 0.18));
+  }
+
+  :root[data-theme='dark'] {
+    --shadow-sticker: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.42));
+    --shadow-sticker-hover: drop-shadow(0 6px 12px rgba(0, 0, 0, 0.5));
+  }
+}
+

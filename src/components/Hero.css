@@ -86,31 +86,23 @@
 .hero-stickers {
   position: relative;
   min-height: 440px;
-  --spread: 0;
-  --spread-scale: 1;
+  contain: layout style;
 }
 
 .hero-sticker {
   position: absolute;
   height: auto;
   pointer-events: auto;
-  --dx: 0px;
-  --dy: 0px;
-  --rot: 0deg;
-  --drot: 0deg;
-  --hover-y: 0px;
-  transform: translate3d(
-      calc(var(--dx) * var(--spread) * var(--spread-scale)),
-      calc(var(--dy) * var(--spread) * var(--spread-scale) + var(--hover-y)),
-      0
-    )
-    rotate(calc(var(--rot) + var(--drot) * var(--spread)));
-  transition: filter var(--transition-sticker);
+  opacity: 0;
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), filter var(--transition-sticker);
   will-change: transform;
 }
 
+.hero-stickers.is-ready .hero-sticker {
+  opacity: 1;
+}
+
 .hero-sticker:hover {
-  --hover-y: -5px;
   z-index: 6;
 }
 
@@ -118,10 +110,7 @@
   top: 0;
   left: 4%;
   width: 210px;
-  --dx: -48px;
-  --dy: -38px;
-  --rot: -3deg;
-  --drot: -4.5deg;
+  transform: translate3d(0, 0, 0) rotate(-3deg);
   z-index: 2;
 }
 
@@ -129,10 +118,7 @@
   top: 10px;
   right: 2%;
   width: 195px;
-  --dx: 48px;
-  --dy: -34px;
-  --rot: 3deg;
-  --drot: 4.5deg;
+  transform: translate3d(0, 0, 0) rotate(3deg);
   z-index: 2;
 }
 
@@ -140,10 +126,7 @@
   top: 135px;
   left: 0;
   width: 165px;
-  --dx: -54px;
-  --dy: 18px;
-  --rot: 2.5deg;
-  --drot: 3.5deg;
+  transform: translate3d(0, 0, 0) rotate(2.5deg);
   z-index: 3;
 }
 
@@ -151,10 +134,7 @@
   bottom: 0;
   left: 24%;
   width: 205px;
-  --dx: -8px;
-  --dy: 46px;
-  --rot: -2deg;
-  --drot: -3deg;
+  transform: translate3d(0, 0, 0) rotate(-2deg);
   z-index: 4;
 }
 
@@ -162,10 +142,7 @@
   bottom: 6px;
   right: 0;
   width: 165px;
-  --dx: 50px;
-  --dy: 38px;
-  --rot: 3.5deg;
-  --drot: 4.5deg;
+  transform: translate3d(0, 0, 0) rotate(3.5deg);
   z-index: 3;
 }
 
@@ -203,41 +180,45 @@
     padding: var(--space-5) 0 var(--space-7);
     gap: var(--space-6);
     min-height: auto;
+    overflow-x: clip;
   }
 
   .hero-stickers {
     order: -1;
-    min-height: 360px;
-    max-width: 440px;
+    min-height: 350px;
+    max-width: 400px;
     width: 100%;
     margin: 0 auto;
-    --spread-scale: 0.55;
   }
 
   .hero-sticker--top-left {
-    width: 170px;
+    left: 6%;
+    width: 158px;
   }
 
   .hero-sticker--top-right {
-    width: 160px;
+    right: 5%;
+    width: 148px;
   }
 
   .hero-sticker--mid-left {
     top: 112px;
-    width: 135px;
+    left: 3%;
+    width: 128px;
   }
 
   .hero-sticker--bottom-center {
     left: 22%;
-    width: 170px;
+    width: 160px;
   }
 
   .hero-sticker--bottom-right {
-    width: 138px;
+    right: 3%;
+    width: 130px;
   }
 
   .hero-polaroid {
-    width: 152px;
+    width: 148px;
     padding: 6px 6px 20px;
   }
 }
