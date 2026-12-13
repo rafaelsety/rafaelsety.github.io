@@ -23,13 +23,6 @@
   color: var(--ink-primary);
 }
 
-.contact-subnote {
-  max-width: 54ch;
-  font-size: 0.95rem;
-  line-height: 1.65;
-  color: var(--ink-secondary);
-}
-
 .contact-links {
   display: flex;
   flex-wrap: wrap;

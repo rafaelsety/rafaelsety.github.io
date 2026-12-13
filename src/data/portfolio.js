@@ -131,9 +131,6 @@ export const PROJECTS = [
   },
 ];
 
-export const BACKGROUND_SUMMARY =
-  'I started out building backend APIs and cloud projects before leaning deeper into Linux administration, containerization, and production reliability. Across internships and freelance roles, I have enjoyed working close to the infrastructure layer, debugging servers, simplifying deployments, and helping teams ship with fewer surprises.';
-
 export const ROLES = [
   {
     org: 'BraindevsID',
@@ -214,9 +211,7 @@ export const TOOL_GROUPS = [
 ];
 
 export const CONTACT = {
-  note: 'Always happy to talk about infrastructure, backend systems, or new engineering work.',
-  subnote:
-    'If you are looking for someone who cares about clean deployments, steady servers, and practical backend code, feel free to reach out by email or connect on GitHub and LinkedIn.',
+  note: 'Always happy to talk about infrastructure or backend work.',
   email: 'rflqwerty06@gmail.com',
   github: 'https://github.com/rafaelsety',
   linkedin: 'https://www.linkedin.com/in/rafaelsetyadin',

@@ -10,7 +10,6 @@ function Contact() {
         <div className="contact-copy">
           <span className="section-eyebrow">Contact</span>
           <p className="contact-note">{CONTACT.note}</p>
-          <p className="contact-subnote">{CONTACT.subnote}</p>
 
           <div className="contact-links">
             <a

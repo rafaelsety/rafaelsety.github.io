@@ -84,23 +84,21 @@
   color: var(--ink-secondary);
 }
 
-.project-kind--oss {
-  background-color: var(--accent-lime-soft);
-  color: var(--ink-primary);
-}
-
 .project-repo-link {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: var(--space-1) var(--space-3);
-  background-color: var(--bg-canvas);
-  border: 1px solid var(--border-strong);
+  padding: var(--space-2) var(--space-3);
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
   border-radius: var(--radius-pill);
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.74rem;
   font-weight: 500;
   color: var(--ink-primary);
+  white-space: nowrap;
+  flex-shrink: 0;
+  box-shadow: var(--shadow-card);
   transition: background-color var(--transition-fast), transform var(--transition-fast);
 }
 
@@ -141,6 +139,63 @@
   border-radius: var(--radius-sm);
 }
 
+/* Compact Editorial GitHub Repository Index */
+.repos-block {
+  margin-top: var(--space-7);
+}
+
+.repos-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-4);
+}
+
+.repos-list {
+  list-style: none;
+  border-top: 1px solid var(--border-subtle);
+}
+
+.repo-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-5);
+  padding: var(--space-4) 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+.repo-main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+  min-width: 0;
+}
+
+.repo-title {
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--ink-primary);
+}
+
+.repo-summary {
+  font-size: 0.9rem;
+  line-height: 1.5;
+  color: var(--ink-secondary);
+  max-width: 68ch;
+}
+
+.repo-stack {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--ink-muted);
+  margin-top: 2px;
+}
+
 @media (max-width: 720px) {
   .projects-grid {
     grid-template-columns: 1fr;
@@ -148,6 +203,12 @@
 
   .project-card {
     padding: var(--space-4);
+  }
+
+  .repo-row {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--space-3);
   }
 }
 
@@ -160,4 +221,3 @@
     transform: none;
   }
 }
-

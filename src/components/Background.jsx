@@ -23,7 +23,7 @@ import {
   SiTraefikproxy,
 } from 'react-icons/si';
 import { FiDatabase, FiServer } from 'react-icons/fi';
-import { BACKGROUND_SUMMARY, ROLES, TOOL_GROUPS } from '../data/portfolio';
+import { ROLES, TOOL_GROUPS } from '../data/portfolio';
 import './Background.css';
 
 const TOOL_ICONS = {
@@ -62,8 +62,6 @@ function Background() {
           <h2 className="section-title">Background</h2>
         </div>
       </div>
-
-      <p className="background-summary">{BACKGROUND_SUMMARY}</p>
 
       <div className="background-layout">
         <ol className="roles-list">
