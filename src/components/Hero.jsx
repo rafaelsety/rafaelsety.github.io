@@ -14,12 +14,20 @@ const STICKER_MOTION = {
 
 function Hero() {
   const heroRef = useRef(null);
+  const polaroidImgRef = useRef(null);
   const stickerElsRef = useRef([]);
   const loadedIdsRef = useRef(new Set());
   const [stickersReady, setStickersReady] = useState(false);
+  const [polaroidReady, setPolaroidReady] = useState(false);
+  const [showCollageLoader, setShowCollageLoader] = useState(false);
 
   // Reveal all 5 stickers smoothly together once decoded (with a safe timeout for slow 3G/2G)
   useEffect(() => {
+    const polaroidImg = polaroidImgRef.current;
+    if (polaroidImg && polaroidImg.complete && polaroidImg.naturalWidth > 0) {
+      setPolaroidReady(true);
+    }
+
     const imgs = stickerElsRef.current.filter(Boolean);
     imgs.forEach((img, idx) => {
       if (img.complete && img.naturalWidth > 0) {
@@ -31,17 +39,29 @@ function Hero() {
       return undefined;
     }
 
+    // Only display the subtle collage loading pill if stickers take > 220ms (no flash on fast internet)
+    const loaderTimer = window.setTimeout(() => {
+      if (loadedIdsRef.current.size < HERO_STICKERS.length) {
+        setShowCollageLoader(true);
+      }
+    }, 220);
+
     const fallbackTimer = window.setTimeout(() => {
       setStickersReady(true);
-    }, 1400);
+      setShowCollageLoader(false);
+    }, 1800);
 
-    return () => window.clearTimeout(fallbackTimer);
+    return () => {
+      window.clearTimeout(loaderTimer);
+      window.clearTimeout(fallbackTimer);
+    };
   }, []);
 
   const handleStickerLoad = (id) => {
     loadedIdsRef.current.add(id);
     if (loadedIdsRef.current.size >= HERO_STICKERS.length) {
       setStickersReady(true);
+      setShowCollageLoader(false);
     }
   };
 
@@ -172,17 +192,32 @@ function Hero() {
             className={`slap-sticker hero-sticker hero-sticker--${sticker.slot}`}
           />
         ))}
-        <figure className="hero-polaroid">
-          <img
-            src={HERO_PROFILE_PHOTO.src}
-            alt={HERO_PROFILE_PHOTO.alt}
-            width="384"
-            height="384"
-            loading="eager"
-            decoding="async"
-            fetchPriority="high"
-          />
+        <figure className={`hero-polaroid ${polaroidReady ? 'is-loaded' : 'is-loading'}`}>
+          <div className="hero-polaroid-frame">
+            <img
+              ref={polaroidImgRef}
+              src={HERO_PROFILE_PHOTO.src}
+              alt={HERO_PROFILE_PHOTO.alt}
+              width="384"
+              height="384"
+              loading="eager"
+              decoding="async"
+              fetchPriority="high"
+              onLoad={() => setPolaroidReady(true)}
+              onError={() => setPolaroidReady(true)}
+            />
+          </div>
         </figure>
+        {showCollageLoader && !stickersReady && (
+          <div className="hero-loader-pill" role="status" aria-live="polite">
+            <span className="hero-loader-dots" aria-hidden="true">
+              <span />
+              <span />
+              <span />
+            </span>
+            <span>Loading visuals...</span>
+          </div>
+        )}
       </div>
     </section>
   );

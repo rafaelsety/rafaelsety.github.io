@@ -200,6 +200,12 @@
   }
 }
 
+@media (hover: none) {
+  .dock-label {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .dock-nav,
   .dock-item,

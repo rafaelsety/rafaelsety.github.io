@@ -4,10 +4,12 @@ import Projects from './components/Projects';
 import Background from './components/Background';
 import Contact from './components/Contact';
 import BackToTop from './components/BackToTop';
+import NetworkStatus from './components/NetworkStatus';
 
 function App() {
   return (
     <div className="page-shell">
+      <NetworkStatus />
       <Navbar />
       <main>
         <Hero />

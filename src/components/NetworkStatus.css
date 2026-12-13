@@ -1,0 +1,119 @@
+.net-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3px;
+  z-index: 80;
+  pointer-events: none;
+  overflow: hidden;
+  opacity: 1;
+  transition: opacity 280ms ease;
+}
+
+.net-progress.is-done {
+  opacity: 0;
+}
+
+.net-progress-bar {
+  display: block;
+  width: 42%;
+  height: 100%;
+  background-color: var(--accent-lime);
+  box-shadow: 0 0 8px var(--accent-lime);
+  will-change: transform;
+  animation: net-bar-slide 1.15s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.net-progress.is-done .net-progress-bar {
+  width: 100%;
+  animation: none;
+  transform: translate3d(0, 0, 0);
+}
+
+@keyframes net-bar-slide {
+  0% {
+    transform: translate3d(-105%, 0, 0);
+  }
+  100% {
+    transform: translate3d(260%, 0, 0);
+  }
+}
+
+.net-banner {
+  position: fixed;
+  top: var(--space-4);
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 70;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-3);
+  max-width: calc(100vw - var(--space-6));
+  padding: var(--space-2) var(--space-3) var(--space-2) var(--space-4);
+  background-color: var(--bg-surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  box-shadow: var(--shadow-card-hover);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--ink-primary);
+}
+
+.net-banner-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: var(--accent-lime);
+  border: 1px solid var(--ink-on-accent);
+  flex-shrink: 0;
+  animation: net-dot-pulse 1.3s ease-in-out infinite;
+}
+
+.net-banner-text {
+  line-height: 1.35;
+}
+
+.net-banner-btn {
+  padding: 4px var(--space-3);
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border-subtle);
+  background-color: var(--bg-subtle);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color var(--transition-fast), color var(--transition-fast),
+    border-color var(--transition-fast);
+}
+
+.net-banner-btn:hover {
+  background-color: var(--accent-lime);
+  color: var(--ink-on-accent);
+  border-color: var(--ink-on-accent);
+}
+
+@keyframes net-dot-pulse {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.45;
+    transform: scale(0.8);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .net-progress-bar,
+  .net-banner-dot {
+    animation: none;
+  }
+
+  .net-progress-bar {
+    width: 65%;
+  }
+}
+
